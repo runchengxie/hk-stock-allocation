@@ -1,6 +1,6 @@
 # hk-stock-allocation
 
-配置驱动的港股分配与估值信号工具，基于 RQData 港股数据。
+通过配置文件指定港股组合，用港股行情和估值数据计算分配信号。
 
 ## 功能
 
@@ -89,7 +89,7 @@ uv run hk-alloc --config configs/universe/portfolio.yml --as-of 2026-02-10 --out
 
 - `ticker`: 输入代码（兼容历史项目）
 - `rank`, `signal`: 信号排名与强度（来自 CSV）
-- `order_book_id`: RQData 查询代码（`XXXXX.XHKG`）
+- `order_book_id`: 港股查询代码（`XXXXX.XHKG`）
 - `price`, `price_source`, `pricing_date`
 - `round_lot`, `lots_base`, `lots_extra`, `lots`, `shares`
 - `est_value`, `gap_to_target`, `gap_ratio`
@@ -140,7 +140,7 @@ uv run pytest
 ./scripts/test.sh
 ```
 
-运行集成测试（需要真实 RQData）：
+运行集成测试（需要连接真实行情接口）：
 
 ```bash
 RQDATAC_ENABLED=1 uv run pytest tests/test_integration_rqdata.py
